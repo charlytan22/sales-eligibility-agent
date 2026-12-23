@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Offer Desk | Sales eligibility</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to use this interactive study.</noscript>
+    <div class="banner">
+      <header class="wrap bar">
+        <div class="brand">
+          <svg
+            width="31"
+            height="31"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.3"
+          >
+            <path d="M3 25V7h17l8 9-8 9z" />
+            <circle cx="19" cy="16" r="2.2" /></svg
+          >Offer Desk
+        </div>
+        <div class="actions">
+          <button id="how">Decision rules</button
+          ><button id="export">Export selection</button>
+        </div>
+      </header>
+      <div class="wrap settings">
+        <div>
+          <h1>Invitation queue</h1>
+          <p>Simulated accounts · No outbound messages</p>
+        </div>
+        <div class="actions">
+          <label>Offer<select id="offer"></select></label
+          ><label>Open seats<select id="quota"></select></label>
+        </div>
+      </div>
+    </div>
+    <main class="wrap">
+      <form id="ask" class="command">
+        <label for="instruction" id="which"
+          >Ask about the selected account</label
+        >
+        <div class="actions">
+          <input
+            id="instruction"
+            maxlength="160"
+            required
+            autocomplete="off"
+            placeholder="Try “Why is this account waiting?”"
+          /><button class="primary">Run request</button>
+        </div>
+        <div class="actions shortcuts">
+          <button type="button" data-cmd="Rank qualifying accounts">
+            Rank accounts</button
+          ><button type="button" data-cmd="Explain this decision">
+            Explain decision</button
+          ><button type="button" data-cmd="Prepare an invite">
+            Draft invitation
+          </button>
+        </div>
+        <div id="response" role="status" hidden></div>
+      </form>
+      <div class="workspace">
+        <section class="queue" aria-labelledby="queueTitle">
+          <div class="line">
+            <h2 id="queueTitle">Account list</h2>
+            <label
+              >Filter
+              <select id="filter">
+                <option value="all">All accounts</option>
+                <option value="selected">Selected</option>
+                <option value="waiting">Waitlist</option>
+                <option value="review">Needs data</option>
+                <option value="blocked">Blocked</option>
+                <option value="ineligible">Ineligible</option>
+              </select></label
+            >
+          </div>
+          <p id="info" class="sub"></p>
+          <div class="grid heading">
+            <span>Account</span><span>Orders</span><span>Decision</span>
+          </div>
+          <div id="rows"></div>
+        </section>
+        <aside aria-labelledby="customer" id="receipt" tabindex="-1">
+          <div class="line">
+            <h2 id="customer"></h2>
+            <span id="state"></span>
+          </div>
+          <p id="detail"></p>
+          <div id="checks"></div>
+          <button class="primary" id="draft">Prepare invitation</button>
+          <div id="preview" hidden>
+            <label for="text">Review before use</label
+            ><textarea id="text" rows="5"></textarea
+            ><button id="download">Save draft as text</button>
+          </div>
+          <a href="#queueTitle" id="back">Back to the queue</a>
+        </aside>
+      </div>
+    </main>
+    <div class="wrap">
+      <footer>
+        <span>Three offers · Fictional store data · Review only</span>
+        <div class="actions">
+          <a href="offers.ipynb" download>Colab notebook</a
+          ><a href="README.md">Read the study</a>
+        </div>
+      </footer>
+    </div>
+    <dialog id="methods" aria-labelledby="mt">
+      <form method="dialog"><button>Close</button></form>
+      <h2 id="mt">How a seat is assigned</h2>
+      <p>
+        Consent must be confirmed and the account clear of holds. Missing data
+        goes to review. Tenure, order volume and the time since the last contact
+        must meet the offer terms, including the exact boundaries.
+      </p>
+      <h3>When seats run out</h3>
+      <p>
+        Eligible stores are sorted by orders in 30 days, then by days since last
+        contact, then by account ID. A waitlisted store has passed the rules.
+        Changing capacity never lifts a hold or supplies missing consent.
+      </p>
+      <h3>What the model does</h3>
+      <p>
+        A small bilingual text classifier chooses a tool from your request. Low
+        scores ask for clarification. Decisions use fixed rules. Only the
+        selected account can be the subject of a request. No draft is delivered,
+        and edits stay in this tab until you change context.
+      </p>
+    </dialog>
+  </body>
+</html>
